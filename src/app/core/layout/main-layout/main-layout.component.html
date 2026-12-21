@@ -1,0 +1,62 @@
+<app-loading-spinner></app-loading-spinner>
+
+<div
+  class="app-shell"
+  [class.sidebar-collapsed]="sidebarCollapsed()"
+  [class.mobile-layout]="isMobile()">
+
+  <!-- Sidebar escritorio -->
+  @if (!isMobile()) {
+    <app-sidebar
+      [sections]="navigationSections()"
+      [collapsed]="sidebarCollapsed()"
+      (navigate)="onNavigation($event)">
+    </app-sidebar>
+  }
+
+  <!-- Zona principal -->
+  <div class="app-main">
+
+    <!-- Topbar -->
+    <app-topbar
+      [sidebarCollapsed]="sidebarCollapsed()"
+      [isDarkTheme]="isDarkTheme()"
+      (sidebarToggle)="toggleSidebar()"
+      (mobileSidebarToggle)="openMobileSidebar()"
+      (themeToggle)="toggleTheme()"
+      (profileClick)="onProfileClick()"
+      (settingsClick)="onSettingsClick()"
+      (logoutClick)="onLogout()">
+    </app-topbar>
+
+     <!-- Breadcrumb -->
+  <app-breadcrumb></app-breadcrumb>
+
+    <!-- Contenido de las páginas -->
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+    <app-footer></app-footer>
+
+  </div>
+
+  <!-- Sidebar móvil -->
+  <p-drawer
+    [visible]="mobileSidebarVisible()"
+    (visibleChange)="mobileSidebarVisible.set($event)"
+    position="left"
+    [modal]="true"
+    [showCloseIcon]="true"
+    styleClass="mobile-sidebar-drawer">
+
+    <app-sidebar
+      [sections]="navigationSections()"
+      [collapsed]="false"
+      (navigate)="onNavigation($event)">
+    </app-sidebar>
+
+  </p-drawer>
+
+</div>

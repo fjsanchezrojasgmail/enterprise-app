@@ -1,0 +1,173 @@
+<header class="topbar">
+  <!-- Zona izquierda -->
+  <div class="topbar-left">
+    <!-- Sidebar escritorio -->
+    <p-button
+      icon="pi pi-bars"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      class="desktop-toggle"
+      pTooltip="Contraer menú"
+      tooltipPosition="bottom"
+      (onClick)="sidebarToggle.emit()"
+    >
+    </p-button>
+
+    <!-- Sidebar móvil -->
+    <p-button
+      icon="pi pi-bars"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      class="mobile-toggle"
+      pTooltip="Abrir menú"
+      tooltipPosition="bottom"
+      (onClick)="openMobileSidebar()"
+    >
+    </p-button>
+
+    <div class="topbar-brand">
+      <span class="brand-title">Enterprise</span>
+      <span class="brand-separator">/</span>
+      <span class="brand-section">Panel de control</span>
+    </div>
+  </div>
+
+  <!-- Zona central -->
+  <div class="topbar-center" *ngIf="showSearch">
+    <form class="search-container" (ngSubmit)="onSearch()">
+      <i class="pi pi-search search-icon"></i>
+
+      <input
+        pInputText
+        type="text"
+        [(ngModel)]="searchValue"
+        name="globalSearch"
+        placeholder="Buscar..."
+        autocomplete="off"
+      />
+
+      <kbd>⌘ K</kbd>
+    </form>
+  </div>
+
+  <!-- Zona derecha -->
+  <div class="topbar-right">
+    <!-- Idioma -->
+    <div class="topbar-action" *ngIf="showLanguageSelector">
+      <p-select
+        [options]="languages"
+        optionLabel="label"
+        optionValue="value"
+        [(ngModel)]="currentLanguage"
+        (ngModelChange)="onLanguageChange($event)"
+        [showClear]="false"
+        [filter]="false"
+        styleClass="language-select"
+      >
+        <ng-template pTemplate="selectedItem" let-option>
+          <span class="language-option" *ngIf="option">
+            <span>{{ option.flag }}</span>
+            <span>{{ option.value.toUpperCase() }}</span>
+          </span>
+        </ng-template>
+
+        <ng-template pTemplate="item" let-option>
+          <span class="language-option">
+            <span>{{ option.flag }}</span>
+            <span>{{ option.label }}</span>
+          </span>
+        </ng-template>
+      </p-select>
+    </div>
+
+    <!-- Tema -->
+    <p-button
+      [icon]="isDarkTheme ? 'pi pi-sun' : 'pi pi-moon'"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      pTooltip="Cambiar tema"
+      tooltipPosition="bottom"
+      (onClick)="onThemeToggle()"
+    >
+    </p-button>
+
+    <!-- Notificaciones -->
+    <div class="topbar-action notification-wrapper" *ngIf="showNotifications">
+      <p-button
+        icon="pi pi-bell"
+        [text]="true"
+        [rounded]="true"
+        severity="secondary"
+        [badge]="unreadNotifications > 0 ? unreadNotifications.toString() : undefined"
+        badgeSeverity="danger"
+        pTooltip="Notificaciones"
+        tooltipPosition="bottom"
+        (onClick)="notificationMenu.toggle($event)"
+      >
+      </p-button>
+
+      <p-menu
+        #notificationMenu
+        [popup]="true"
+        [model]="notificationMenuItems"
+        appendTo="body"
+        styleClass="notification-menu"
+      >
+        <ng-template pTemplate="start">
+          <div class="notification-header">
+            <div>
+              <strong>Notificaciones</strong>
+              <small>{{ unreadNotifications }} sin leer</small>
+            </div>
+
+            <button type="button" class="mark-read-button" (click)="onMarkAllRead()">
+              Marcar todas como leídas
+            </button>
+          </div>
+        </ng-template>
+      </p-menu>
+    </div>
+
+    <div class="topbar-divider"></div>
+
+    <!-- Usuario -->
+    <div class="user-menu-wrapper" *ngIf="showUserMenu">
+      <button type="button" class="user-menu-trigger" (click)="userMenu.toggle($event)">
+        <p-avatar
+          *ngIf="!user.avatar"
+          [label]="userInitials"
+          shape="circle"
+          styleClass="user-avatar"
+        >
+        </p-avatar>
+
+        <p-avatar *ngIf="user.avatar" [image]="user.avatar" shape="circle" styleClass="user-avatar">
+        </p-avatar>
+
+        <div class="user-info">
+          <span class="user-name">{{ user.name }}</span>
+          <span class="user-role">{{ user.role }}</span>
+        </div>
+
+        <i class="pi pi-chevron-down user-chevron"></i>
+      </button>
+
+      <p-menu
+        #userMenu
+        [popup]="true"
+        [model]="userMenuItems"
+        appendTo="body"
+        styleClass="user-dropdown"
+      >
+      </p-menu>
+
+      <button type="button" class="btn btn-outline-danger btn.logout" (click)="logout()">
+        <i class="pi pi-sign-out me-2"></i>
+        Cerrar sesión
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.breadcrumb-container {
+  padding: 1rem 1.5rem;
+  background: var(--p-content-background);
+  border-bottom: 1px solid var(--p-content-border-color);
+}
+
+:host ::ng-deep .p-breadcrumb {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+:host ::ng-deep .p-breadcrumb-item-link {
+  text-decoration: none;
+}
+
+@media (max-width: 575.98px) {
+  .breadcrumb-container {
+    padding: 0.75rem;
+  }
+}

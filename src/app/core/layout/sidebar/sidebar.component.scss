@@ -1,0 +1,374 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar {
+  --sidebar-width: 260px;
+
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  background: var(--sidebar-background);
+  color: var(--sidebar-text);
+  border-right: 1px solid var(--surface-border);
+
+  transition:
+    width 0.25s ease,
+    min-width 0.25s ease;
+
+  &.is-collapsed {
+    --sidebar-width: 76px;
+  }
+
+  &.is-mobile {
+    width: 100%;
+    border-right: none;
+  }
+}
+
+/* HEADER */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 10px;
+  background: var(--primary-color);
+  color: var(--primary-contrast-color);
+
+  font-size: 1.15rem;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.brand-information {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+  color: var(--text-color-secondary);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+/* NAVIGATION */
+
+.sidebar-navigation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 0.75rem;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-300) transparent;
+}
+
+.sidebar-section {
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+
+  color: var(--text-color-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.section-divider {
+  height: 1px;
+  margin: 0.75rem 0.25rem;
+  background: var(--surface-border);
+}
+
+/* ITEMS */
+
+.sidebar-item-container {
+  position: relative;
+  margin-bottom: 3px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  gap: 0.75rem;
+
+  padding: 0.65rem 0.75rem;
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--text-color-secondary);
+
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text-color);
+  }
+
+  &.active {
+    background: color-mix(
+      in srgb,
+      var(--primary-color) 12%,
+      transparent
+    );
+
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  min-width: 20px;
+
+  font-size: 1rem;
+}
+
+.item-label {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.external-icon {
+  font-size: 0.7rem;
+  margin-left: auto;
+}
+
+/* BADGES */
+
+.item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+
+  border-radius: 10px;
+  background: var(--surface-200);
+  color: var(--text-color-secondary);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  &[data-severity='success'] {
+    background: var(--green-100);
+    color: var(--green-700);
+  }
+
+  &[data-severity='info'] {
+    background: var(--blue-100);
+    color: var(--blue-700);
+  }
+
+  &[data-severity='warn'] {
+    background: var(--orange-100);
+    color: var(--orange-700);
+  }
+
+  &[data-severity='danger'] {
+    background: var(--red-100);
+    color: var(--red-700);
+  }
+}
+
+/* SUBMENUS */
+
+.sidebar-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+
+  &.submenu-expanded {
+    grid-template-rows: 1fr;
+  }
+}
+
+.submenu-content {
+  min-height: 0;
+  overflow: hidden;
+
+  padding-left: 1rem;
+  margin-left: 1.25rem;
+
+  border-left: 1px solid var(--surface-border);
+}
+
+.submenu-content .sidebar-item {
+  min-height: 38px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.81rem;
+}
+
+/* FOOTER */
+
+.sidebar-footer {
+  flex-shrink: 0;
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.sidebar-version {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: var(--text-color-secondary);
+  font-size: 0.7rem;
+}
+
+.sidebar-version-icon {
+  display: flex;
+  justify-content: center;
+  color: var(--text-color-secondary);
+  font-size: 0.9rem;
+}
+
+/* COLLAPSED */
+
+.is-collapsed {
+  .sidebar-header {
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+  }
+
+  .sidebar-navigation {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .sidebar-item {
+    justify-content: center;
+    padding: 0.65rem 0.5rem;
+  }
+
+  .item-icon {
+    width: 22px;
+    min-width: 22px;
+    font-size: 1.05rem;
+  }
+
+  .sidebar-section {
+    margin-bottom: 0.75rem;
+  }
+
+  .sidebar-item.active::before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--primary-color);
+  }
+
+  .sidebar-submenu {
+    display: none;
+  }
+
+  .sidebar-footer {
+    padding: 0.9rem 0.5rem;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+  }
+}
+
+

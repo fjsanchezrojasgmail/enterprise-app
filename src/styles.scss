@@ -1,0 +1,14 @@
+
+/* =========================================
+   IMPORTACIONES SASS
+========================================= */
+
+@use './styles/variables' as *;
+@use './styles/global';
+
+/* Bootstrap */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* PrimeIcons */
+@import 'primeicons/primeicons.css';
+

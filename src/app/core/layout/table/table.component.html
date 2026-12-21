@@ -1,0 +1,351 @@
+@if(loading){
+
+<app-loading-spinner></app-loading-spinner>
+
+}
+
+
+
+<div class="records-container">
+
+  <!-- CABECERA -->
+  <div class="page-header">
+    <div>
+      <h2>{{ tableTitle }}</h2>
+      <p>{{ tableDescription }}</p>
+    </div>
+
+    <span class="records-count">
+      Total registros: {{ currentRecords.length }}
+    </span>
+  </div>
+
+  <!-- TABLA -->
+  <p-table
+    [value]="currentRecords"
+    [paginator]="true"
+    [rows]="5"
+    [rowsPerPageOptions]="[5, 10, 20]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [tableStyle]="{'min-width': isUserTable ? '65rem' : '55rem'}"
+    styleClass="p-datatable-striped"
+  >
+
+    <ng-template #header>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+
+        @if (isUserTable) {
+          <th>Email</th>
+          <th>Rol</th>
+        } @else {
+          <th>Categoría</th>
+        }
+
+        <th>Estado</th>
+        <th>Fecha creación</th>
+        <th class="actions-column">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-record>
+      <tr>
+
+        <td>{{ record.id }}</td>
+        <td>{{ record.name }}</td>
+
+        @if (isUserTable) {
+          <td>{{ record.email }}</td>
+          <td>{{ record.role }}</td>
+        } @else {
+          <td>{{ record.category }}</td>
+        }
+
+        <td>
+          <span
+            class="status"
+            [class.active]="record.status === 'Activo'"
+            [class.pending]="record.status === 'Pendiente'"
+            [class.completed]="record.status === 'Completado'"
+          >
+            {{ record.status }}
+          </span>
+        </td>
+
+        <td>{{ record.createdAt }}</td>
+
+        <!-- ACCIONES -->
+        <td class="actions-column">
+          <div class="action-buttons">
+
+            <p-button
+              icon="pi pi-eye"
+              severity="info"
+              [rounded]="true"
+              [text]="true"
+              pTooltip="Ver detalle"
+              (onClick)="showDetails(record)"
+            />
+
+            <p-button
+              icon="pi pi-pencil"
+              severity="warn"
+              [rounded]="true"
+              [text]="true"
+              pTooltip="Editar"
+              (onClick)="editRecord(record)"
+            />
+
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              [rounded]="true"
+              [text]="true"
+              pTooltip="Eliminar"
+              (onClick)="deleteRecord(record)"
+            />
+
+          </div>
+        </td>
+
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td
+          [attr.colspan]="isUserTable ? 7 : 6"
+          class="empty-message"
+        >
+          No existen registros disponibles.
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- DETALLE -->
+<!-- ================================= -->
+
+<p-dialog
+  [header]="isUserTable ? 'Detalle del usuario' : 'Detalle del registro'"
+  [(visible)]="detailDialogVisible"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{width: '500px', maxWidth: '95vw'}"
+>
+
+  @if (selectedRecord; as record) {
+
+    <div class="detail-content">
+
+      <div class="detail-item">
+        <label>ID</label>
+        <span>{{ record.id }}</span>
+      </div>
+
+      <div class="detail-item">
+        <label>Nombre</label>
+        <span>{{ record.name }}</span>
+      </div>
+
+      @if (isUserTable) {
+        <div class="detail-item">
+          <label>Email</label>
+          <span>{{ $any(record).email }}</span>
+        </div>
+
+        <div class="detail-item">
+          <label>Rol</label>
+          <span>{{ $any(record).role }}</span>
+        </div>
+      } @else {
+        <div class="detail-item">
+          <label>Categoría</label>
+          <span>{{ $any(record).category }}</span>
+        </div>
+      }
+
+      <div class="detail-item">
+        <label>Estado</label>
+        <span>{{ record.status }}</span>
+      </div>
+
+      <div class="detail-item">
+        <label>Fecha de creación</label>
+        <span>{{ record.createdAt }}</span>
+      </div>
+
+      <div class="detail-item">
+        <label>Descripción</label>
+        <p>{{ record.description }}</p>
+      </div>
+
+    </div>
+
+  }
+
+  <ng-template #footer>
+    <p-button
+      label="Cerrar"
+      icon="pi pi-times"
+      severity="secondary"
+      (onClick)="closeDetails()"
+    />
+  </ng-template>
+
+</p-dialog>
+
+
+<!-- ================================= -->
+<!-- EDICIÓN -->
+<!-- ================================= -->
+
+<p-dialog
+  [header]="isUserTable ? 'Editar usuario' : 'Editar registro'"
+  [(visible)]="editDialogVisible"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{width: '550px', maxWidth: '95vw'}"
+>
+
+  <div class="edit-form">
+
+    <!-- CAMPOS COMUNES -->
+    <div class="form-field">
+      <label for="name">Nombre *</label>
+
+      <input
+        pInputText
+        id="name"
+        [ngModel]="isUserTable ? editUserForm.name : editRecordForm.name"
+        (ngModelChange)="isUserTable
+          ? editUserForm.name = $event
+          : editRecordForm.name = $event"
+        placeholder="Nombre"
+        class="w-full"
+      />
+    </div>
+
+    <!-- CAMPOS DE USUARIO -->
+    @if (isUserTable) {
+
+      <div class="form-field">
+        <label for="email">Email *</label>
+
+        <input
+          pInputText
+          id="email"
+          type="email"
+          [(ngModel)]="editUserForm.email"
+          placeholder="Correo electrónico"
+          class="w-full"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="role">Rol *</label>
+
+        <select
+          id="role"
+          class="native-select"
+          [(ngModel)]="editUserForm.role"
+        >
+          <option value="admin">Administrador</option>
+          <option value="user">Usuario</option>
+        </select>
+      </div>
+
+    } @else {
+
+      <!-- CAMPOS DE REGISTRO -->
+      <div class="form-field">
+        <label for="category">Categoría *</label>
+
+        <input
+          pInputText
+          id="category"
+          [(ngModel)]="editRecordForm.category"
+          placeholder="Categoría"
+          class="w-full"
+        />
+      </div>
+
+    }
+
+    <!-- CAMPOS COMUNES -->
+    <div class="form-field">
+      <label for="status">Estado</label>
+
+      <select
+        id="status"
+        class="native-select"
+        [ngModel]="isUserTable ? editUserForm.status : editRecordForm.status"
+        (ngModelChange)="isUserTable
+          ? editUserForm.status = $event
+          : editRecordForm.status = $event"
+      >
+        <option value="Activo">Activo</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Completado">Completado</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Descripción</label>
+
+      <textarea
+        pTextarea
+        id="description"
+        [ngModel]="isUserTable
+          ? editUserForm.description
+          : editRecordForm.description"
+        (ngModelChange)="isUserTable
+          ? editUserForm.description = $event
+          : editRecordForm.description = $event"
+        rows="4"
+        class="w-full"
+      ></textarea>
+    </div>
+
+  </div>
+
+  <ng-template #footer>
+
+    <p-button
+      label="Cancelar"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="cancelEdit()"
+    />
+
+    <p-button
+      label="Guardar cambios"
+      icon="pi pi-save"
+      severity="primary"
+      (onClick)="saveRecord()"
+    />
+
+  </ng-template>
+
+</p-dialog>
+
+
+<!-- ================================= -->
+<!-- CONFIRMACIÓN DE ELIMINACIÓN -->
+<!-- ================================= -->
+
+<p-confirmdialog></p-confirmdialog>
+
+

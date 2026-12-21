@@ -1,0 +1,278 @@
+<aside
+  class="sidebar"
+  [class.is-collapsed]="collapsed && !mobile"
+  [class.is-mobile]="mobile">
+
+  <!-- HEADER -->
+  <div class="sidebar-header">
+
+    <div class="sidebar-brand">
+
+      <div class="brand-logo">
+        <img
+          *ngIf="appLogo"
+          [src]="appLogo"
+          [alt]="appName">
+
+        <i
+          *ngIf="!appLogo"
+          class="pi pi-building">
+        </i>
+      </div>
+
+      <div class="brand-information" *ngIf="!collapsed || mobile">
+        <span class="brand-name">{{ appName }}</span>
+        <span class="brand-subtitle">{{ appSubtitle }}</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="sidebar-navigation">
+
+    <ng-container
+      *ngFor="let section of visibleSections">
+
+      <div class="sidebar-section">
+
+        <!-- TÍTULO DE SECCIÓN -->
+        <div
+          class="section-title"
+          *ngIf="section.label && (!collapsed || mobile)">
+
+          {{ section.label }}
+
+        </div>
+
+        <div
+          class="section-divider"
+          *ngIf="section.label && collapsed && !mobile">
+        </div>
+
+        <!-- ELEMENTOS -->
+        <ng-container
+          *ngTemplateOutlet="
+            itemTemplate;
+            context: { $implicit: section.items, level: 0 }
+          ">
+        </ng-container>
+
+      </div>
+
+    </ng-container>
+
+  </nav>
+
+  <!-- FOOTER -->
+  <div class="sidebar-footer">
+
+    <div class="sidebar-version" *ngIf="!collapsed || mobile">
+      <span>{{ appName }}</span>
+      <span>{{ version }}</span>
+    </div>
+
+    <div
+      class="sidebar-version-icon"
+      *ngIf="collapsed && !mobile"
+      [pTooltip]="version"
+      tooltipPosition="right">
+
+      <i class="pi pi-info-circle"></i>
+
+    </div>
+
+  </div>
+
+</aside>
+
+
+<!-- PLANTILLA RECURSIVA -->
+<ng-template
+  #itemTemplate
+  let-items
+  let-level="level">
+
+  <ng-container *ngFor="let item of items">
+
+    <div
+      class="sidebar-item-container"
+      [class.item-active]="isItemActive(item)"
+      [class.item-disabled]="item.disabled"
+      [style.--item-level]="level">
+
+      <!-- ELEMENTO CON SUBMENÚ -->
+      <button
+        *ngIf="hasChildren(item)"
+        type="button"
+        class="sidebar-item"
+        [class.active]="isItemActive(item)"
+        [class.expanded]="isExpanded(item)"
+        [disabled]="item.disabled"
+        [pTooltip]="collapsed && !mobile ? item.label : ''"
+        tooltipPosition="right"
+        (click)="toggleItem(item)">
+
+        <i
+          *ngIf="item.icon"
+          [class]="item.icon"
+          class="item-icon">
+        </i>
+
+        <span
+          class="item-label"
+          *ngIf="!collapsed || mobile">
+
+          {{ item.label }}
+
+        </span>
+
+        <span
+          *ngIf="item.badge && (!collapsed || mobile)"
+          class="item-badge"
+          [attr.data-severity]="item.badgeSeverity || 'secondary'">
+
+          {{ item.badge }}
+
+        </span>
+
+        <i
+          *ngIf="!collapsed || mobile"
+          class="pi item-chevron"
+          [class.pi-chevron-down]="isExpanded(item)"
+          [class.pi-chevron-right]="!isExpanded(item)">
+        </i>
+
+      </button>
+
+
+      <!-- ELEMENTO CON RUTA INTERNA -->
+      <a
+        *ngIf="!hasChildren(item) && item.route"
+        class="sidebar-item"
+        [routerLink]="item.disabled ? null : item.route"
+        routerLinkActive="active"
+        [class.active]="isRouteActive(item.route)"
+        [class.disabled]="item.disabled"
+        [attr.aria-disabled]="item.disabled"
+        [pTooltip]="collapsed && !mobile ? item.label : ''"
+        tooltipPosition="right"
+        (click)="onNavigate(item)">
+
+        <i
+          *ngIf="item.icon"
+          [class]="item.icon"
+          class="item-icon">
+        </i>
+
+        <span
+          class="item-label"
+          *ngIf="!collapsed || mobile">
+
+          {{ item.label }}
+
+        </span>
+
+        <span
+          *ngIf="item.badge && (!collapsed || mobile)"
+          class="item-badge"
+          [attr.data-severity]="item.badgeSeverity || 'secondary'">
+
+          {{ item.badge }}
+
+        </span>
+
+      </a>
+
+
+      <!-- ELEMENTO CON URL EXTERNA -->
+      <a
+        *ngIf="!hasChildren(item) && !item.route && item.externalUrl"
+        class="sidebar-item"
+        [href]="item.externalUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        [pTooltip]="collapsed && !mobile ? item.label : ''"
+        tooltipPosition="right"
+        (click)="onNavigate(item)">
+
+        <i
+          *ngIf="item.icon"
+          [class]="item.icon"
+          class="item-icon">
+        </i>
+
+        <span
+          class="item-label"
+          *ngIf="!collapsed || mobile">
+
+          {{ item.label }}
+
+        </span>
+
+        <i
+          *ngIf="!collapsed || mobile"
+          class="pi pi-external-link external-icon">
+        </i>
+
+      </a>
+
+
+      <!-- ELEMENTO SIN RUTA -->
+      <button
+        *ngIf="!hasChildren(item) && !item.route && !item.externalUrl"
+        type="button"
+        class="sidebar-item"
+        [attr.href]="item.disabled ? null : item.externalUrl"
+        [disabled]="item.disabled"
+        [pTooltip]="collapsed && !mobile ? item.label : ''"
+        tooltipPosition="right"
+        (click)="onNavigate(item)">
+
+        <i
+          *ngIf="item.icon"
+          [class]="item.icon"
+          class="item-icon">
+        </i>
+
+        <span
+          class="item-label"
+          *ngIf="!collapsed || mobile">
+
+          {{ item.label }}
+
+        </span>
+
+      </button>
+
+
+      <!-- SUBMENÚ RECURSIVO -->
+      <div
+        *ngIf="hasChildren(item) && (!collapsed || mobile)"
+        class="sidebar-submenu"
+        [class.submenu-expanded]="isExpanded(item)">
+
+        <div
+          *ngIf="isExpanded(item)"
+          class="submenu-content">
+
+          <ng-container
+            *ngTemplateOutlet="
+              itemTemplate;
+              context: {
+                $implicit: item.children,
+                level: level + 1
+              }
+            ">
+          </ng-container>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</ng-template>

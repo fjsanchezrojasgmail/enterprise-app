@@ -1,0 +1,248 @@
+
+<footer class="app-footer">
+
+  <div class="footer-indicator">
+    <i class="pi pi-chevron-up"></i>
+
+  </div>
+
+  <div class="container-fluid">
+
+    <div class="row g-4">
+
+      <!-- INFORMACIÓN CORPORATIVA -->
+      <div class="col-lg-3 col-md-6">
+
+        <div class="footer-section">
+
+          <div class="footer-brand">
+            <div class="brand-icon">
+              <i class="pi pi-building"></i>
+            </div>
+
+            <span>Tu Empresa</span>
+          </div>
+
+          <p class="footer-description">
+            Plataforma de gestión empresarial diseñada
+            para facilitar la administración y mejorar
+            la productividad de tu organización.
+          </p>
+
+          <div class="footer-social">
+
+            <a href="https://www.linkedin.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn">
+              <i class="pi pi-linkedin"></i>
+            </a>
+
+            <a href="https://www.instagram.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+              <i class="pi pi-instagram"></i>
+            </a>
+
+            <a href="https://www.facebook.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Facebook">
+              <i class="pi pi-facebook"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ENLACES RÁPIDOS -->
+      <div class="col-lg-2 col-md-6">
+
+        <div class="footer-section">
+
+          <h6 class="footer-title">Enlaces rápidos</h6>
+
+          <ul class="footer-links">
+            <li>
+              <a routerLink="/dashboard">Inicio</a>
+            </li>
+
+            <li>
+              <a routerLink="/dashboard">Panel de control</a>
+            </li>
+
+            <li>
+              <a href="#contacto">Contacto</a>
+            </li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="col-lg-3 col-md-6">
+
+        <div class="footer-section">
+
+          <h6 class="footer-title">Información de contacto</h6>
+
+          <ul class="footer-contact">
+
+            <li>
+              <i class="pi pi-map-marker"></i>
+              <span>Dirección de la empresa</span>
+            </li>
+
+            <li>
+              <i class="pi pi-phone"></i>
+              <span>Teléfono de contacto</span>
+            </li>
+
+            <li>
+              <i class="pi pi-envelope"></i>
+              <span>Correo electrónico</span>
+            </li>
+
+            <li>
+              <i class="pi pi-clock"></i>
+              <span>Lunes - Viernes: 09:00 - 18:00</span>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <!-- FORMULARIO DE CONTACTO -->
+      <div class="col-lg-4 col-md-6" id="contacto">
+
+        <div class="footer-section">
+
+          <h6 class="footer-title">¿Necesitas ayuda?</h6>
+
+          <p class="footer-form-description">
+            Envíanos tu consulta y nos pondremos
+            en contacto contigo.
+          </p>
+
+          <form
+            [formGroup]="contactForm"
+            (ngSubmit)="onSubmit()"
+            novalidate>
+
+            <!-- NOMBRE -->
+            <div class="mb-2">
+
+              <input
+                type="text"
+                class="form-control footer-input"
+                placeholder="Nombre completo"
+                formControlName="name"
+                [class.is-invalid]="f.name.invalid && f.name.touched">
+
+              @if (f.name.hasError('required') && f.name.touched) {
+                <small class="footer-error">
+                  El nombre es obligatorio.
+                </small>
+              } @else if (f.name.hasError('minlength') && f.name.touched) {
+                <small class="footer-error">
+                  Introduce al menos 3 caracteres.
+                </small>
+              }
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-2">
+
+              <input
+                type="email"
+                class="form-control footer-input"
+                placeholder="Correo electrónico"
+                formControlName="email"
+                [class.is-invalid]="f.email.invalid && f.email.touched">
+
+              @if (f.email.invalid && f.email.touched) {
+                <small class="footer-error">
+                  Introduce un correo electrónico válido.
+                </small>
+              }
+
+            </div>
+
+            <!-- ASUNTO -->
+            <div class="mb-2">
+
+              <input
+                type="text"
+                class="form-control footer-input"
+                placeholder="Asunto"
+                formControlName="subject"
+                [class.is-invalid]="f.subject.invalid && f.subject.touched">
+
+              @if (f.subject.invalid && f.subject.touched) {
+                <small class="footer-error">
+                  El asunto es obligatorio.
+                </small>
+              }
+
+            </div>
+
+            <!-- MENSAJE -->
+            <div class="mb-2">
+
+              <textarea
+                class="form-control footer-input"
+                rows="3"
+                placeholder="Escribe tu mensaje..."
+                formControlName="message"
+                [class.is-invalid]="f.message.invalid && f.message.touched">
+              </textarea>
+
+              @if (f.message.invalid && f.message.touched) {
+                <small class="footer-error">
+                  El mensaje debe tener al menos 10 caracteres.
+                </small>
+              }
+
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary footer-submit">
+
+              <i class="pi pi-send me-2"></i>
+              Enviar consulta
+
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+
+      <div class="footer-copyright">
+        © {{ currentYear }} Tu Empresa.
+        Todos los derechos reservados.
+      </div>
+
+      <div class="footer-legal">
+        <span>Plataforma de gestión empresarial</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

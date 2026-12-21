@@ -1,0 +1,115 @@
+{
+  "app": {
+    "name": "Sistema Empresarial",
+    "description": "Plataforma de gestión empresarial"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "close": "Cerrar",
+    "accept": "Aceptar",
+    "back": "Volver",
+    "next": "Siguiente",
+    "loading": "Cargando...",
+    "actions": "Acciones",
+    "details": "Detalles",
+    "yes": "Sí",
+    "no": "No",
+    "noResults": "No se encontraron resultados",
+    "required": "Campo obligatorio"
+  },
+  "navigation": {
+    "dashboard": "Panel principal",
+    "users": "Usuarios",
+    "clients": "Clientes",
+    "orders": "Pedidos",
+    "products": "Productos",
+    "invoices": "Facturas",
+    "reports": "Informes",
+    "settings": "Configuración",
+    "documents": "Documentos",
+    "logout": "Cerrar sesión"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "rememberMe": "Recordarme",
+    "forgotPassword": "¿Has olvidado tu contraseña?",
+    "welcome": "Bienvenido",
+    "invalidCredentials": "Correo o contraseña incorrectos",
+    "sessionExpired": "Tu sesión ha caducado"
+  },
+  "dashboard": {
+    "title": "Panel principal",
+    "welcome": "Bienvenido al panel de administración",
+    "totalUsers": "Total de usuarios",
+    "totalClients": "Total de clientes",
+    "totalOrders": "Total de pedidos",
+    "totalRevenue": "Facturación total",
+    "recentActivity": "Actividad reciente",
+    "recentOrders": "Pedidos recientes"
+  },
+  "users": {
+    "title": "Usuarios",
+    "create": "Crear usuario",
+    "edit": "Editar usuario",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "role": "Rol",
+    "status": "Estado",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "deleteConfirmation": "¿Estás seguro de que deseas eliminar este usuario?"
+  },
+  "clients": {
+    "title": "Clientes",
+    "create": "Crear cliente",
+    "name": "Nombre o razón social",
+    "nif": "NIF",
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "address": "Dirección"
+  },
+  "orders": {
+    "title": "Pedidos",
+    "number": "Número de pedido",
+    "date": "Fecha",
+    "client": "Cliente",
+    "total": "Importe total",
+    "status": "Estado",
+    "pending": "Pendiente",
+    "processing": "En proceso",
+    "completed": "Completado",
+    "cancelled": "Cancelado"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "email": "Introduce un correo electrónico válido",
+    "minLength": "El valor es demasiado corto",
+    "maxLength": "El valor es demasiado largo",
+    "invalidNIF": "El NIF introducido no es válido",
+    "invalidIBAN": "El IBAN introducido no es válido",
+    "invalidPhone": "El teléfono introducido no es válido"
+  },
+  "messages": {
+    "saveSuccess": "Los datos se han guardado correctamente",
+    "saveError": "No se han podido guardar los datos",
+    "deleteSuccess": "El registro se ha eliminado correctamente",
+    "deleteError": "No se ha podido eliminar el registro",
+    "connectionError": "No se pudo conectar con el servidor"
+  },
+  "footer": {
+    "copyright": "Todos los derechos reservados",
+    "privacy": "Política de privacidad",
+    "terms": "Términos y condiciones",
+    "contact": "Contacto"
+  }
+}

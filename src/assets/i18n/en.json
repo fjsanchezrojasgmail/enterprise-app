@@ -1,0 +1,115 @@
+{
+  "app": {
+    "name": "Business Management System",
+    "description": "Business management platform"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "close": "Close",
+    "accept": "Accept",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading...",
+    "actions": "Actions",
+    "details": "Details",
+    "yes": "Yes",
+    "no": "No",
+    "noResults": "No results found",
+    "required": "Required field"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "clients": "Clients",
+    "orders": "Orders",
+    "products": "Products",
+    "invoices": "Invoices",
+    "reports": "Reports",
+    "settings": "Settings",
+    "documents": "Documents",
+    "logout": "Log out"
+  },
+  "auth": {
+    "login": "Log in",
+    "logout": "Log out",
+    "email": "Email address",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot your password?",
+    "welcome": "Welcome",
+    "invalidCredentials": "Incorrect email or password",
+    "sessionExpired": "Your session has expired"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome to the administration panel",
+    "totalUsers": "Total users",
+    "totalClients": "Total clients",
+    "totalOrders": "Total orders",
+    "totalRevenue": "Total revenue",
+    "recentActivity": "Recent activity",
+    "recentOrders": "Recent orders"
+  },
+  "users": {
+    "title": "Users",
+    "create": "Create user",
+    "edit": "Edit user",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "deleteConfirmation": "Are you sure you want to delete this user?"
+  },
+  "clients": {
+    "title": "Clients",
+    "create": "Create client",
+    "name": "Name or company name",
+    "nif": "Tax ID",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address"
+  },
+  "orders": {
+    "title": "Orders",
+    "number": "Order number",
+    "date": "Date",
+    "client": "Client",
+    "total": "Total amount",
+    "status": "Status",
+    "pending": "Pending",
+    "processing": "Processing",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "minLength": "The value is too short",
+    "maxLength": "The value is too long",
+    "invalidNIF": "The tax ID is invalid",
+    "invalidIBAN": "The IBAN is invalid",
+    "invalidPhone": "The phone number is invalid"
+  },
+  "messages": {
+    "saveSuccess": "Data saved successfully",
+    "saveError": "Could not save the data",
+    "deleteSuccess": "Record deleted successfully",
+    "deleteError": "Could not delete the record",
+    "connectionError": "Could not connect to the server"
+  },
+  "footer": {
+    "copyright": "All rights reserved",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "contact": "Contact"
+  }
+}

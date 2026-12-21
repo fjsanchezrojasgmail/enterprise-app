@@ -1,0 +1,62 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+
+  <div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 420px;">
+
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">Iniciar sesión</h3>
+      <p class="text-muted">Accede a tu cuenta</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()">
+
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="admin@empresa.com"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Introduce tu contraseña"
+          required
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="loading()"
+      >
+        {{ loading() ? 'Accediendo...' : 'Entrar' }}
+      </button>
+
+    </form>
+
+    <div class="text-center mt-3">
+      <small class="text-muted">
+        Entorno de pruebas
+      </small>
+    </div>
+
+  </div>
+
+</div>

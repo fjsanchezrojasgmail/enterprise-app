@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Administrador",
+      "email": "admin@empresa.com",
+      "password": "123456",
+      "role": "admin",
+      "status": "activo",
+      "description": "not-defined",
+      "createdAt": "21-12-2026 13:23:45"
+    },
+    {
+      "id": "2",
+      "name": "Usuario",
+      "email": "usuario@empresa.com",
+      "password": "123456",
+      "role": "user",
+      "status": "activo",
+      "description": "not-defined",
+      "createdAt": "21-12-2026 13:23:45"
+    }
+  ]
+}
