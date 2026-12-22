@@ -7,15 +7,20 @@ import { throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { SKIP_AUTH } from './auth.context';
 
+import { ConstantsService } from "../services/constants.service";
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const authService = inject(AuthService);
   const router = inject(Router);
+  //const constants = inject(ConstantsService);
 
 
 
   const isPublicResource =
     req.url.includes('/assets/i18n/');
+
+    const apiUrl = ConstantsService.get("api");
 
     // Peticiones marcadas expresamente como públicas
   if (req.context.get(SKIP_AUTH) || isPublicResource) {
@@ -25,6 +30,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   // Solo protegemos las peticiones a nuestra API.
   // Los JSON de traducciones y otros recursos no necesitan sesión.
+  //const isApiRequest = req.url.startsWith(apiUrl.baseUrl + '/');
   const isApiRequest = req.url.startsWith('http://localhost:3000/');
 
   if (!isApiRequest) {

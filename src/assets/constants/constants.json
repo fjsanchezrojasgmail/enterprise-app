@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "FHIR Patient Management",
+    "version": "1.0.0",
+    "environment": "development"
+  },
+  "api": {
+    "baseUrl": "http://localhost:3000",
+    "timeout": 5000
+  },
+  "storage": {
+    "patient": "json",
+    "audit": "json"
+  },
+  "fhir": {
+    "version": "R4",
+    "patientResource": "Patient",
+    "practitionerResource": "Practitioner",
+    "auditResource": "AuditEvent"
+  },
+  "audit": {
+    "enabled": true,
+    "system": "FHIR-TS-APP",
+    "source": "patient-management-cli"
+  }
+}
